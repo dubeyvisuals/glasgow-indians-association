@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* Design tokens. Clearing the default palette keeps every colour on brand. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy: #0b1f4b;
+  --color-saltire: #005eb8;
+  --color-saffron: #f28c28;
+  --color-green: #13751a;
+  --color-marigold: #f2b705;
+  --color-ivory: #fff9f0;
+  --color-ink: #1c2230;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(11 31 75 / 0.05), 0 8px 24px rgb(11 31 75 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 31 75 / 0.06), 0 16px 36px rgb(11 31 75 / 0.14);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-devanagari), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-navy);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-saltire);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  /* Add "on-dark" to navy, green or blue sections for correct contrast. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-marigold);
+  }
+
+  .on-dark :is(h1, h2, h3) {
+    color: var(--color-white);
+  }
+
+  /* Lifts text off the photo on photo cards: dark shadow under white text,
+     light glow under navy text. */
+  [data-card-photo="dark"] ~ * {
+    text-shadow:
+      0 1px 2px rgb(0 0 0 / 0.75),
+      0 2px 12px rgb(0 0 0 / 0.6);
+  }
+
+  [data-card-photo="light"] ~ * {
+    text-shadow:
+      0 0 2px rgb(255 255 255 / 0.7),
+      0 0 12px rgb(255 255 255 / 0.75);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility hover-lift {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      translate 200ms ease,
+      box-shadow 200ms ease;
+    &:hover {
+      translate: 0 -6px;
+      box-shadow: var(--shadow-lift);
+    }
+  }
+}
+
+/* Fade and rise on scroll. Browsers without support simply show the content. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Warm coloured tiles need a navy focus ring. */
+.on-warm :focus-visible {
+  outline-color: var(--color-navy);
+}
+
+/* Decorative movement. Every looping element also carries "ambient" so the
+   pause button can stop it. */
+.parallax {
+  transform: translate3d(
+    calc(var(--px, 0) * var(--depth, 0) * 2px),
+    calc(var(--py, 0) * var(--depth, 0) * 2px),
+    0
+  );
+  transition: transform 500ms ease-out;
+}
+
+html[data-motion="off"] .ambient {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax {
+    transform: none;
+    transition: none;
+  }
+}
+
+@utility animate-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: drift 8s ease-in-out infinite alternate;
+  }
+}
+
+@utility animate-turn {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: turn 90s linear infinite;
+  }
+}
+
+@utility animate-turn-back {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: turn 70s linear infinite reverse;
+  }
+}
+
+@utility animate-petal {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: petal 15s linear infinite;
+  }
+}
+
+@utility animate-sway {
+  transform-origin: top;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sway 6s ease-in-out infinite alternate;
+  }
+}
+
+@utility animate-marquee {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee 45s linear infinite;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(8px) rotate(-7deg);
+  }
+  to {
+    transform: translateY(-14px) rotate(7deg);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes petal {
+  from {
+    transform: translate3d(0, -5%, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(40px, 50%, 0) rotate(8deg);
+  }
+  to {
+    transform: translate3d(-20px, 105%, 0) rotate(-6deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: skewX(-3deg);
+  }
+  to {
+    transform: skewX(3deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
