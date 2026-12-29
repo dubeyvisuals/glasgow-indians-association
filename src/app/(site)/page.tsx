@@ -151,18 +151,30 @@ function NextEvent() {
   return (
     <section aria-labelledby="next-event" className="relative z-1 -mt-14 pb-12">
       <Container>
-        <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-lift md:grid-cols-[17rem_1fr]">
-          <div className="relative flex items-center justify-center gap-4 overflow-hidden bg-marigold px-6 py-6 text-navy md:flex-col md:border-r-4 md:border-dotted md:border-white">
-            <Rangoli className="absolute size-80 opacity-20" />
-            <span className="ambient animate-drift relative block size-20 rounded-full bg-navy p-3 md:size-28 md:p-4">
-              <Motif name={nextEvent?.motif ?? "flower"} className="size-full" />
-            </span>
-            <p className="relative font-display text-2xl font-semibold">
-              {nextEvent ? nextEvent.name : "Coming soon"}
-            </p>
+        <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-lift md:grid-cols-[1.1fr_1fr]">
+          <div className="relative flex min-h-64 items-end overflow-hidden bg-marigold p-4 text-navy md:min-h-88 md:p-6">
+            {nextEvent?.photo ? (
+              <Image
+                src={nextEvent.photo.src}
+                alt={nextEvent.photo.alt}
+                fill
+                sizes="(min-width: 1280px) 40rem, (min-width: 768px) 52vw, 100vw"
+                className="object-cover"
+              />
+            ) : (
+              <Rangoli className="absolute -top-10 -right-10 size-96 opacity-20" />
+            )}
+            <div className="relative flex items-center gap-3 rounded-full bg-marigold py-2 pr-6 pl-2 shadow-lift">
+              <span className="block size-12 rounded-full bg-navy p-2 md:size-14">
+                <Motif name={nextEvent?.motif ?? "flower"} className="size-full" />
+              </span>
+              <p className="font-display text-2xl font-semibold md:text-3xl">
+                {nextEvent ? nextEvent.name : "Coming soon"}
+              </p>
+            </div>
           </div>
-          <div className="flex flex-col gap-6 p-6 md:p-10 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-xl">
+          <div className="flex flex-col items-start justify-center gap-6 p-6 md:p-10">
+            <div>
               <h2 id="next-event" className="text-3xl md:text-4xl">
                 Our next event
               </h2>
@@ -182,7 +194,6 @@ function NextEvent() {
             <ButtonLink
               href={nextEvent ? "/events" : siteFacts.social.instagram}
               variant="secondary"
-              className="shrink-0 self-start lg:self-center"
             >
               {nextEvent ? "See event details" : "Follow us on Instagram"}
             </ButtonLink>

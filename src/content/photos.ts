@@ -91,7 +91,7 @@ export const photos = {
   volunteer: library.teamFood,
   newcomer: library.holiFriends,
   mandir: library.mandirCrowd,
-  nextEvent: library.holiSmoke,
+  nextEvent: library.holiHands,
 
   // What we do page
   culture: library.garbaCrowd,
@@ -103,7 +103,7 @@ export const photos = {
   // Home page highlights and the matching events
   ganeshUtsav: library.drummers,
   garba: library.garbaClap,
-  holi: library.holiHands,
+  holi: library.holiSmoke,
   independenceDay: library.independenceStage,
 
   // Faded photos behind the coloured cards, all different. The "-card" files
