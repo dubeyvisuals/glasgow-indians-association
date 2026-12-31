@@ -1,4 +1,5 @@
 import type { MotifName } from "@/components/motifs/motif";
+import { flagship } from "./flagship";
 
 /**
  * Festival dates, not GIA event dates. GIA may celebrate on another day.
@@ -20,7 +21,7 @@ export const festivalCalendar: {
   motif: MotifName;
 }[] = [
   {
-    name: "Holi",
+    name: flagship.holi,
     when: "Monday 22 March",
     about: "The festival of colours",
     motif: "splash",
@@ -32,21 +33,21 @@ export const festivalCalendar: {
     motif: "lotus",
   },
   {
-    name: "Independence Day",
+    name: flagship.independenceDay,
     when: "Sunday 15 August",
     about: "Marking India's independence in 1947",
     motif: "kite",
   },
   {
-    name: "Ganesh Utsav and Shobha Yatra",
+    name: flagship.ganpati,
     when: "Begins Friday 3 September",
     about: "Celebrating Lord Ganesha, with a procession",
     motif: "modak",
   },
   {
-    name: "Navratri Garba",
+    name: flagship.garba,
     when: "Thursday 30 September to Friday 8 October",
-    about: "Nine nights of devotion and dance",
+    about: "Navratri, nine nights of devotion and dance",
     motif: "dandiya",
   },
   {

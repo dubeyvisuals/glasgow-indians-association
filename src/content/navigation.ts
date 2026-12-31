@@ -7,6 +7,7 @@ export const mainNav: NavItem[] = [
   { label: "What We Do", href: "/what-we-do" },
   { label: "Events", href: "/events" },
   { label: "Highlights", href: "/highlights" },
+  { label: "Community Champions", href: "/community-champions" },
   { label: "Gallery", href: siteFacts.galleryUrl },
   { label: "New to Glasgow", href: "/new-to-glasgow" },
   { label: "Get Involved", href: "/get-involved" },

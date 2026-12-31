@@ -48,14 +48,14 @@ export function SiteNav() {
         aria-label="Main"
         className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full bg-navy px-5 pb-5 shadow-lift md:px-8 xl:static xl:ml-auto xl:block xl:p-0 xl:shadow-none`}
       >
-        <ul className="flex flex-col xl:flex-row xl:items-center xl:gap-1">
+        <ul className="flex flex-col xl:flex-row xl:items-center 2xl:gap-1">
           {mainNav.map((item) => (
             <li key={item.href} className="border-t border-white/20 xl:border-0">
               <Link
                 href={item.href}
                 aria-current={current(item)}
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center px-2 font-medium underline-offset-8 hover:underline aria-[current]:font-semibold aria-[current]:text-marigold aria-[current]:underline xl:text-[0.95rem]"
+                className="flex min-h-12 items-center px-2 font-medium xl:px-1.5 xl:whitespace-nowrap 2xl:px-2 underline-offset-8 hover:underline aria-[current]:font-semibold aria-[current]:text-marigold aria-[current]:underline xl:text-[0.9rem] 2xl:text-[0.95rem]"
               >
                 {item.label}
               </Link>

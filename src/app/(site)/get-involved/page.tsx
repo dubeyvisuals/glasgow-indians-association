@@ -128,7 +128,7 @@ export default function GetInvolvedPage() {
               className={`group reveal relative flex min-h-96 flex-col overflow-hidden rounded-[2rem] p-6 md:p-8 ${tile}`}
             >
               <CardPhoto {...backdrop} />
-              <Rangoli className="absolute -top-20 -right-20 size-72 opacity-25" />
+              <Rangoli className="absolute -top-6 -right-6 size-44 opacity-25" />
               <Motif name={motif} className="relative mb-auto size-20 drop-shadow-lg md:size-24" />
               <h3 className="relative mt-8 text-2xl md:text-3xl">{title}</h3>
               <p className="relative mt-2 text-lg">{text}</p>

@@ -13,6 +13,7 @@ export function SitePhoto({
   tone,
   clip,
   position,
+  zoom = false,
 }: {
   photo: Photo;
   label: string;
@@ -25,6 +26,8 @@ export function SitePhoto({
   clip?: string;
   /** Which part to keep in view, for example "50% 0%". */
   position?: string;
+  /** Keeps the photo slowly zooming in and out. */
+  zoom?: boolean;
 }) {
   if (!photo) {
     return <PhotoPlaceholder label={label} className={className} tone={tone} />;
@@ -37,8 +40,9 @@ export function SitePhoto({
         fill
         sizes={sizes}
         preload={preload}
-        className="object-cover"
-        style={{ objectPosition: position }}
+        className={`object-cover ${zoom ? "ambient animate-zoom" : ""}`}
+        // Zooming from the same point keeps the important part in view.
+        style={{ objectPosition: position, transformOrigin: position }}
       />
       {clip && <Clip src={clip} />}
     </div>

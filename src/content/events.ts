@@ -1,3 +1,4 @@
+import { flagship } from "./flagship";
 import type { MotifName } from "@/components/motifs/motif";
 import { photos, type Photo } from "./photos";
 
@@ -36,43 +37,39 @@ export const nextEvent = {
 } as NextEvent | null;
 
 export const flagshipEvents: {
+  /** Also the name of the matching entry in festival-calendar.ts. */
   name: string;
-  /** Name of the matching entry in festival-calendar.ts. */
-  festival: string;
   text: string;
   motif: MotifName;
   photo: Photo;
 }[] = [
   {
-    name: "Holi",
-    festival: "Holi",
+    name: flagship.holi,
     text: "The festival of colours, celebrated outdoors with music, dancing and food carts.",
     motif: "splash",
     photo: photos.holi,
   },
   {
-    name: "Independence Day",
-    festival: "Independence Day",
+    name: flagship.independenceDay,
     text: "We come together to mark India's independence in 1947.",
     motif: "kite",
     photo: photos.independenceDay,
   },
   {
-    name: "Ganpati Utsav and Shobha Yatra",
-    festival: "Ganesh Utsav and Shobha Yatra",
+    name: flagship.ganpati,
     text: "We celebrate Lord Ganesha, then carry the festival through Glasgow in a colourful procession.",
     motif: "modak",
     photo: photos.ganeshUtsav,
   },
   {
-    name: "Garba and Dandiya Nights",
-    festival: "Navratri Garba",
-    text: "Navratri evenings of dancing in circles and with dandiya sticks.",
+    name: flagship.garba,
+    text: "Dancing in circles and with dandiya sticks to celebrate Navratri.",
     motif: "dandiya",
     photo: photos.garba,
   },
 ];
 
+/** Events GIA supports or holds with others. These are not GIA's own events. */
 export const collaborations: {
   name: string;
   festival: string;

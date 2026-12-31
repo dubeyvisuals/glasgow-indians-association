@@ -51,7 +51,7 @@ export default function ContactPage() {
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           <div className="group relative flex min-h-[34rem] flex-col overflow-hidden rounded-[2rem] bg-marigold p-6 text-navy md:p-12">
             <CardPhoto photo={photos.cardInstagram} tone="marigold" position="50% 15%" textHeight={58} />
-            <Rangoli className="absolute -right-28 -bottom-28 size-[26rem] opacity-20" />
+            <Rangoli className="absolute -right-16 -bottom-16 size-60 opacity-20" />
             <div className="relative flex grow flex-col items-start">
               <span className="mb-auto block size-20 rounded-full bg-navy p-3 md:size-24">
                 <Motif name="flower" className="size-full" />
@@ -73,7 +73,7 @@ export default function ContactPage() {
 
           <div className="on-dark group relative flex min-h-[34rem] flex-col overflow-hidden rounded-[2rem] bg-saltire p-6 text-white md:p-10">
             <CardPhoto photo={photos.cardEmail} tone="saltire" position="50% 20%" />
-            <Rangoli className="absolute -top-24 -right-24 size-80 opacity-20" />
+            <Rangoli className="absolute -top-8 -right-8 size-48 opacity-20 md:-top-2 md:-right-2" />
             <div className="relative flex grow flex-col items-start">
               <span className="mb-auto ml-auto block size-20 rounded-full bg-navy p-3 md:size-24">
                 <Motif name="lantern" className="size-full" />

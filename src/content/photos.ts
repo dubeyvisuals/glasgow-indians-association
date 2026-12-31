@@ -20,7 +20,7 @@ const library = {
   },
   garbaCrowd: {
     src: "/assets/photos/garba-2.jpg",
-    alt: "Hundreds of people in festive clothes fill a sports hall on Garba night",
+    alt: "Hundreds of people in festive clothes fill a sports hall at Garba and Dandiya Night",
   },
   garbaSteps: {
     src: "/assets/photos/garba-3.jpg",
@@ -52,7 +52,7 @@ const library = {
   },
   pipers: {
     src: "/assets/photos/ganpati-3.jpg",
-    alt: "Scottish pipers play at the Ganesh Utsav procession",
+    alt: "Scottish pipers play at the Shobha Yatra procession",
   },
   drummers: {
     src: "/assets/photos/ganpati-4.jpg",

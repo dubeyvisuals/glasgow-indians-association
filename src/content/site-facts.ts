@@ -45,7 +45,7 @@ export const siteFacts = {
   galleryUrl: "https://www.facebook.com/GlasgowIndians/photos_albums",
   contact: {
     /** GIA has no phone number or postal address to publish. */
-    email: "glasgowindians2010@gmail.com",
+    email: "info@glasgowindians.com",
   },
   foundingStory: pending("founding story"),
   committee: pending("committee names and roles"),

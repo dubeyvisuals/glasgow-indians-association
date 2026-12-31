@@ -143,6 +143,24 @@ html[data-motion="off"] .ambient {
   }
 }
 
+/* Gentle enough for cards with text. Holds still while someone uses the card. */
+@utility animate-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float 4s ease-in-out infinite alternate;
+    &:hover,
+    &:focus-within {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* Slow zoom in and out for photos. The parent must hide the overflow. */
+@utility animate-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: zoom 10s linear infinite alternate;
+  }
+}
+
 @utility animate-turn {
   @media (prefers-reduced-motion: no-preference) {
     animation: turn 90s linear infinite;
@@ -180,6 +198,21 @@ html[data-motion="off"] .ambient {
   }
   to {
     transform: translateY(-14px) rotate(7deg);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(8px) rotate(-0.7deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(0.7deg);
+  }
+}
+
+@keyframes zoom {
+  to {
+    transform: scale(1.15);
   }
 }
 

@@ -88,7 +88,7 @@ export default function AboutPage() {
               {siteFacts.charityRegistered}.
             </p>
             <p className="mt-4">
-              In September 2026 we held the 10th Annual Ganesh Utsav and Shobha
+              In September 2026 we held the 10th Annual Ganpati Utsav and Shobha
               Yatra in association with Hindu Mandir Glasgow. A Consul from the
               Consulate General of India attended.
             </p>
@@ -146,7 +146,7 @@ export default function AboutPage() {
                 {...backdrop}
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
-              <Rangoli className="absolute -top-20 -right-20 size-72 opacity-25" />
+              <Rangoli className="absolute -top-6 -right-6 size-44 opacity-25" />
               <Motif name={motif} className="relative mb-auto size-20 drop-shadow-lg" />
               <h3 className="relative mt-8 text-2xl">{title}</h3>
               <p className="relative mt-2">{text}</p>

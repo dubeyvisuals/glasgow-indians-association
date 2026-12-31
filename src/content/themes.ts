@@ -1,3 +1,4 @@
+import { flagshipNames } from "./flagship";
 import { photos, type Photo } from "./photos";
 import { siteFacts } from "./site-facts";
 
@@ -17,15 +18,9 @@ export const themes: Theme[] = [
     id: "culture",
     title: "Culture and festivals",
     summary: "Indian festivals, music, dance and dress, shared in Glasgow.",
-    body: "We promote Indian cultural heritage through festivals and the arts. Our celebrations keep traditions alive for Indian families and give neighbours of every background a chance to take part.",
-    listTitle: "What we celebrate",
-    items: [
-      "Ganesh Utsav and Shobha Yatra",
-      "Navratri Garba",
-      "Diwali",
-      "Holi",
-      "Independence Day",
-    ],
+    body: "We promote Indian cultural heritage through festivals and the arts. Our celebrations keep traditions alive for Indian families and give neighbours of every background a chance to take part. For other festivals, such as Diwali, we work with partners or play a supporting role.",
+    listTitle: "Our flagship events",
+    items: [...flagshipNames],
     photo: photos.culture,
     photoLabel: "festival performance",
   },

@@ -14,12 +14,13 @@ import {
   nextEvent,
 } from "@/content/events";
 import { festivalDate, festivalSource } from "@/content/festival-calendar";
+import { flagshipSentence } from "@/content/flagship";
 import { siteFacts } from "@/content/site-facts";
 
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "Holi, Independence Day, Ganpati Utsav, Garba and more with Glasgow Indians Association. Everyone is welcome.",
+    `${flagshipSentence} with Glasgow Indians Association. Everyone is welcome.`,
   alternates: { canonical: "/events" },
 };
 
@@ -109,7 +110,7 @@ export default function EventsPage() {
           a different day, so wait for our announcement before you make plans.
         </p>
         <ul className="grid gap-6 md:grid-cols-2">
-          {flagshipEvents.map(({ name, festival, text, motif, photo }) => (
+          {flagshipEvents.map(({ name, text, motif, photo }) => (
             <li
               key={name}
               className="reveal flex flex-col overflow-hidden rounded-[2rem] bg-ivory"
@@ -130,7 +131,7 @@ export default function EventsPage() {
                 <div>
                   <h3 className="text-2xl md:text-3xl">{name}</h3>
                   <p className="mt-1 font-semibold text-saltire">
-                    Festival date: {festivalDate(festival)}
+                    Festival date: {festivalDate(name)}
                   </p>
                   <p className="mt-3">{text}</p>
                 </div>
@@ -150,8 +151,8 @@ export default function EventsPage() {
         }
       >
         <SectionHeading
-          title="Celebrated with our partners"
-          intro="We hold these with the Consulate General of India, Edinburgh and Hindu Mandir Glasgow."
+          title="Events we support"
+          intro="We hold these in collaboration with the Consulate General of India, Edinburgh and Hindu Mandir Glasgow, or play a supporting role."
         />
         <ul className="grid gap-6 md:grid-cols-2">
           {collaborations.map(({ name, festival, motif }) => (

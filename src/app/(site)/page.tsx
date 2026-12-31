@@ -25,6 +25,7 @@ import { nextEvent } from "@/content/events";
 import { highlights } from "@/content/highlights";
 import { impactFigures, movingUpdate, partners } from "@/content/home";
 import { photos, type Photo } from "@/content/photos";
+import { flagship, flagshipSentence } from "@/content/flagship";
 import { siteFacts } from "@/content/site-facts";
 import { themes } from "@/content/themes";
 import type { CardTone } from "@/lib/card-fade";
@@ -69,16 +70,27 @@ const festivalMoments: {
   photo: Photo;
   label: string;
   tone: PhotoTone;
-  className: string;
 }[] = [
   {
-    photo: photos.ganeshUtsav,
-    label: "Ganesh Utsav",
-    tone: "saffron",
-    className: "aspect-4/3 md:col-span-2 md:row-span-2 md:aspect-auto",
+    photo: photos.holi,
+    label: flagship.holi,
+    tone: "saltire",
   },
-  { photo: photos.garba, label: "Navratri Garba", tone: "green", className: "aspect-4/3" },
-  { photo: photos.holi, label: "Holi", tone: "saltire", className: "aspect-4/3" },
+  {
+    photo: photos.independenceDay,
+    label: flagship.independenceDay,
+    tone: "navy",
+  },
+  {
+    photo: photos.ganeshUtsav,
+    label: flagship.ganpati,
+    tone: "saffron",
+  },
+  {
+    photo: photos.garba,
+    label: flagship.garba,
+    tone: "green",
+  },
 ];
 
 function Hero() {
@@ -113,7 +125,7 @@ function Hero() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4 lg:justify-end">
-            <ButtonLink href="/events">See upcoming events</ButtonLink>
+            <ButtonLink href="/about">Who are we?</ButtonLink>
             <ButtonLink href="/get-involved" variant="onDark">
               Join the community
             </ButtonLink>
@@ -195,7 +207,7 @@ function NextEvent() {
               href={nextEvent ? "/events" : siteFacts.social.instagram}
               variant="secondary"
             >
-              {nextEvent ? "See event details" : "Follow us on Instagram"}
+              {nextEvent ? "See upcoming events" : "Follow us on Instagram"}
             </ButtonLink>
           </div>
         </div>
@@ -247,7 +259,7 @@ export default function HomePage() {
               >
                 <CardPhoto {...backdrop} textHeight={large ? 46 : 60} />
                 <Rangoli
-                  className={`absolute opacity-25 ${large ? "-top-24 -right-24 size-[30rem]" : "-top-20 -right-20 size-72"}`}
+                  className={`absolute opacity-25 ${large ? "-top-7 -right-7 size-44 md:-top-4 md:-right-4 md:size-72" : "-top-6 -right-6 size-44"}`}
                 />
                 <span
                   className={`ambient animate-drift absolute ${large ? "top-5 right-5 size-20 md:top-10 md:right-10 md:size-44" : "top-6 right-6 size-20"}`}
@@ -324,6 +336,10 @@ export default function HomePage() {
             We will announce the date and venue of each Glasgow Indians Association celebration
             separately, so please check before you travel.
           </p>
+          <p className="mt-3">
+            Our flagship events are {flagshipSentence}. We support the other
+            festivals or celebrate them in collaboration with partners.
+          </p>
         </div>
         <div
           role="region"
@@ -375,14 +391,14 @@ export default function HomePage() {
         }
       >
         <SectionHeading title="Festival moments" />
-        <ul className="grid gap-4 md:grid-cols-3 lg:gap-5">
-          {festivalMoments.map(({ photo, label, tone, className }) => (
-            <li key={label} className={`reveal ${className}`}>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:gap-5">
+          {festivalMoments.map(({ photo, label, tone }) => (
+            <li key={label} className="reveal aspect-4/3">
               <SitePhoto
                 photo={photo}
                 label={label}
                 tone={tone}
-                sizes="(min-width: 768px) 66vw, 100vw"
+                sizes="(min-width: 640px) 50vw, 100vw"
                 className="size-full rounded-[2rem]"
               />
             </li>

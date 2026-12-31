@@ -38,7 +38,7 @@ const photo = (file: string, alt: string) => ({
 export const highlights: [Highlight, ...Highlight[]] = [
   {
     slug: "ganesh-utsav-shobha-yatra-2026",
-    title: "Our 10th annual Ganesh Utsav and Shobha Yatra",
+    title: "Our 10th annual Ganpati Utsav and Shobha Yatra",
     date: "19 September 2026",
     summary:
       "Glasgow Indians Association filled the streets of Glasgow with drums, dancing and saffron flags for Lord Ganesha.",
@@ -57,7 +57,7 @@ export const highlights: [Highlight, ...Highlight[]] = [
       { href: mandir.href, label: "Visit Hindu Mandir Glasgow" },
     ],
     body: [
-      "On 19 September 2026, Glasgow Indians Association celebrated its 10th annual Ganesh Utsav and Shobha Yatra, in association with Hindu Mandir Glasgow.",
+      "On 19 September 2026, Glasgow Indians Association celebrated its 10th annual Ganpati Utsav and Shobha Yatra, in association with Hindu Mandir Glasgow.",
       "The Shobha Yatra is a procession in honour of Lord Ganesha. Drummers in pink and gold led the beat, dancers filled the road, and saffron flags flew beside the Saltire.",
       "Scottish pipers played too, so the sound of the bagpipes met the sound of the dhol on Glasgow's streets.",
       "Thank you to everyone who drummed, danced, volunteered or stopped to join in. Ganpati Bappa Morya!",
@@ -67,7 +67,7 @@ export const highlights: [Highlight, ...Highlight[]] = [
         "ganpati-2",
         "A crowd with saffron flags gathers outside Hindu Mandir Glasgow",
       ),
-      photo("ganpati-3", "Scottish pipers play at the Ganesh Utsav procession"),
+      photo("ganpati-3", "Scottish pipers play at the Shobha Yatra procession"),
       photo(
         "ganpati-5",
         "A Saltire and saffron flags fly above the Shobha Yatra procession",

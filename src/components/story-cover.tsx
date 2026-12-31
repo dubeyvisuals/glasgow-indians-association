@@ -8,10 +8,13 @@ export function StoryCover({
   story,
   className,
   sizes,
+  zoom,
 }: {
   story: Highlight;
   className: string;
   sizes: string;
+  /** Keeps the photo slowly zooming in and out. */
+  zoom?: boolean;
 }) {
   if (story.cover) {
     return (
@@ -21,6 +24,7 @@ export function StoryCover({
         clip={story.clip}
         label={story.title}
         sizes={sizes}
+        zoom={zoom}
         className={className}
       />
     );

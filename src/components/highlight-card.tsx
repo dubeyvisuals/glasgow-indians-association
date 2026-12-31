@@ -10,6 +10,7 @@ export function HighlightCard({ story }: { story: Highlight }) {
     <article className="group hover-lift on-dark relative grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-[2rem] bg-navy text-white shadow-lift lg:grid-cols-[1.4fr_1fr] lg:grid-rows-1">
       <StoryCover
         story={story}
+        zoom
         sizes="(min-width: 1024px) 60vw, 100vw"
         className="aspect-16/10 lg:aspect-auto lg:min-h-[28rem]"
       />

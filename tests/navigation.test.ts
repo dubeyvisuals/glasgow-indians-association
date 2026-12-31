@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { champions } from "../src/content/champions";
 import { highlights } from "../src/content/highlights";
 import { donateLink, mainNav, policyNav } from "../src/content/navigation";
 
@@ -25,6 +26,15 @@ describe("highlights", () => {
       for (const { src } of [...(cover ? [cover] : []), ...photos]) {
         expect(existsSync(`public${src}`), src).toBe(true);
       }
+    }
+  });
+});
+
+describe("community champions", () => {
+  it("has a file for every logo and a full address for every link", () => {
+    for (const { logo, links } of champions) {
+      if (logo) expect(existsSync(`public${logo}`), logo).toBe(true);
+      for (const { href } of links) expect(href).toMatch(/^https:\/\//);
     }
   });
 });
